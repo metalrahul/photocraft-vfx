@@ -61,7 +61,11 @@
 - Built for big 32-bit EXRs (tested on 20K plates). HDR values are kept.
 
 ### Spherical painting and the Camera Coverage Map (Window › Spherical)
-<sub>New in v0.7.0 · built on Live Projection · 📖 <a href="docs/spherical-workflow.md">How-to: Spherical painting and the Camera Coverage Map</a></sub>
+<sub>New in v0.7.0 · built on Live Projection · ▶ <a href="https://youtu.be/H4ybeAcyA20">Watch the v0.7.0 demo</a> · 📖 <a href="docs/spherical-workflow.md">How-to: Spherical painting and the Camera Coverage Map</a></sub>
+
+<p align="center">
+  <a href="https://youtu.be/H4ybeAcyA20"><img src="https://img.youtube.com/vi/H4ybeAcyA20/maxresdefault.jpg" width="720" alt="PhotoCraft VFX v0.7.0 demo video: painting a latlong in 3D, Look Through Camera with a resolution gate, cropping to the shots' coverage and back into Nuke"></a>
+</p>
 
 - **View:** switch between **Perspective** and **Latlong**, point the view from a small latlong map, and set roll. Brush, Eraser and Clone Stamp strokes look undistorted in the view and are written to the latlong at full resolution, across the seam and over the poles. In Latlong a drag only turns the panorama (yaw), and you can zoom out past the fitted size. **Reset** puts the view back as it opened.
 - **Import Camera:** read a shot camera from Nuke as Alembic (`.abc`), binary FBX or `.chan`. Flip is on by default to match Nuke's Sphere. The camera's path is drawn on the map.
