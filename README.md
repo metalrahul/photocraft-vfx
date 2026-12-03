@@ -43,7 +43,8 @@
 
 <p align="center">
   <b>This fork adds VFX features:</b> 32-bit scene-linear ACEScg, OpenColorIO, Large Brush Mode for 16K float plates,<br>
-  Nuke-matched blend modes, Grade and Curves, and EXR export with a ready-made Nuke script.
+  Nuke-matched blend modes, Grade and Curves, EXR export with a ready-made Nuke script,<br>
+  and spherical latlong painting through your Nuke shot cameras.
 </p>
 
 <p align="center">
@@ -58,6 +59,17 @@
 - Opens a perspective view into a 2:1 latlong. Look around with the mouse or arrow keys; the scroll wheel sets the field of view. The status bar shows yaw, pitch and FOV.
 - Brush, Clone Stamp, Spot Healing, Lasso and Content-Aware Fill, Gradient, Paint Bucket, Paste, Move, Free Transform, the Pen tools, Type and Shapes all work through the view. Edits are written back to the latlong and wrap across the ±180° seam.
 - Built for big 32-bit EXRs (tested on 20K plates). HDR values are kept.
+
+### Spherical painting and the Camera Coverage Map (Window › Spherical)
+<sub>New in v0.7.0 · built on Live Projection · 📖 <a href="docs/spherical-workflow.md">How-to: Spherical painting and the Camera Coverage Map</a></sub>
+
+- **View:** switch between **Perspective** and **Latlong**, point the view from a small latlong map, and set roll. Brush, Eraser and Clone Stamp strokes look undistorted in the view and are written to the latlong at full resolution, across the seam and over the poles. In Latlong a drag only turns the panorama (yaw), and you can zoom out past the fitted size. **Reset** puts the view back as it opened.
+- **Import Camera:** read a shot camera from Nuke as Alembic (`.abc`), binary FBX or `.chan`. Flip is on by default to match Nuke's Sphere. The camera's path is drawn on the map.
+- **Look Through Camera:** the main view looks through the shot camera in Perspective and follows the Frame slider, with roll, and mirrored when Flip is on. As in Blender's camera view, a drag in the canvas ends it. **Lock Camera View** stops that, so you can paint without knocking the view off the camera.
+- **Resolution Gate:** the plate's frame at its aspect, dimmed outside, with the overscan dashed. It stays up while you scrub and paint.
+- **Coverage mask and crop:** see which part of the latlong the shot actually uses, and crop to it for a smaller plate that's faster to paint and render. **Copy Nuke Uncrop Nodes** puts the crop back in place in Nuke.
+- **Several shots, one environment:** add up to 16 cameras with **Add Shot**, and combine their coverage as a union or an overlap.
+- The whole setup is saved in the `.pcraft` file.
 
 <br>
 
