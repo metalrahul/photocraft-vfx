@@ -50,7 +50,7 @@
 <p align="center">
   <a href="https://youtu.be/2dZ_dE4wUco"><img src="https://img.youtube.com/vi/2dZ_dE4wUco/maxresdefault.jpg" width="720" alt="PhotoCraft VFX v0.6.0 demo video: 32-bit HDR painting, ACES/OCIO and a round trip to Nuke"></a>
   <br>
-  <sub>▶ <a href="https://youtu.be/2dZ_dE4wUco">Watch the demo on YouTube</a> · <a href="https://github.com/metalrahul/photocraft-vfx/releases/latest">Download the latest Windows build</a></sub>
+  <sub>▶ <a href="https://youtu.be/2dZ_dE4wUco">Watch the demo on YouTube</a> · <a href="https://github.com/metalrahul/photocraft-vfx/releases/latest">Download the latest Windows build</a> · <a href="#photocraft-vfx-on-linux">Linux: build from source</a></sub>
 </p>
 
 ### Equirectangular Live Projection (Ctrl+Alt+Shift+J)
@@ -321,6 +321,40 @@ cargo build --release -p photocraft
 ```
 
 `OCIO_ROOT=<prefix>` uses an existing OpenColorIO 2.4.2 install instead, and `PHOTOCRAFT_NO_OCIO=1` builds without it (no OCIO colorspace features; the web build always does). The default config is OCIO's built-in ACES 1.3 studio config; `crates/ocio` explains the rest.
+
+### PhotoCraft VFX on Linux
+
+There is no ready-made Linux download of PhotoCraft VFX yet (the Linux packages under [Downloads](#downloads) are upstream PhotoCraft, without the VFX features). It builds and runs on Linux from source, with every VFX feature: ACEScg and OpenColorIO, spherical painting and the Camera Coverage Map.
+
+On Ubuntu or Debian (other distributions: the same libraries under their own names):
+
+```sh
+# Build tools, the libraries the window and file dialogs need, and what vcpkg needs to build OpenColorIO
+sudo apt install build-essential cmake ninja-build pkg-config git curl zip unzip tar \
+  libxkbcommon-dev libwayland-dev libx11-dev libxrandr-dev libxi-dev libgl1-mesa-dev libgtk-3-dev
+
+# Rust, if you don't have it (then open a new terminal)
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+
+# vcpkg, which builds the pinned OpenColorIO once
+git clone https://github.com/microsoft/vcpkg ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh
+export VCPKG_ROOT=~/vcpkg
+
+# PhotoCraft VFX, at the latest release
+git clone -b vfx https://github.com/metalrahul/photocraft-vfx
+cd photocraft-vfx
+git checkout vfx-v0.7.0
+cargo build --release -p photocraft
+./target/release/photocraft
+```
+
+- The first build takes a while (30–60 minutes): OpenColorIO is compiled once into `vcpkg_installed/`, then cached. Later builds take a few minutes.
+- To update later: `git fetch --tags`, `git checkout <new tag>` (each is listed on the [releases page](https://github.com/metalrahul/photocraft-vfx/releases)), then `cargo build --release -p photocraft` again.
+- To try it quickly without colour management, `PHOTOCRAFT_NO_OCIO=1 cargo build --release -p photocraft` skips OpenColorIO and builds much faster, but the ACES/OCIO colorspaces are then missing.
+- On Wayland, see the drag-and-drop note under [Get started](#get-started).
+
+Something not building? [Open an issue](https://github.com/metalrahul/photocraft-vfx/issues) with the error.
 
 New contributors and AI agents: start with [`AGENTS.md`](AGENTS.md), then [`docs/`](docs/).
 
