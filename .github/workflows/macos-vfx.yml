@@ -1,0 +1,39 @@
+# Builds the Mac app for an existing Photocraft VFX release and attaches it to that release.
+# Run it by hand: Actions › "macOS build (VFX)" › Run workflow, and enter the release tag.
+# The app is ad-hoc signed, not notarized (no Apple Developer ID): on first launch, right-click
+# PhotoCraft › Open, or run `xattr -dr com.apple.quarantine /Applications/PhotoCraft.app`.
+name: macOS build (VFX)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to build and attach to
+        required: true
+        default: vfx-v0.7.0
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Rust targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build the universal app (Apple silicon + Intel)
+        run: |
+          # 0.7.0-vfx: the app's version reads 0.7.0; files are named photocraft-0.7.0-vfx-macos-…
+          export PHOTOCRAFT_VERSION="${TAG#vfx-v}-vfx"
+          packaging/macos/package.sh --arch universal
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$TAG" dist/release/*.dmg dist/release/*.zip --clobber
